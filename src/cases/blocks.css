@@ -357,7 +357,7 @@
 
 .case-video-stage {
   position: relative;
-  max-width: 352px; /* native width of the clip: no upscaling */
+  max-width: 354px; /* native width of the clip: no upscaling */
   margin: 0 auto;
   border: var(--case-border);
   box-shadow: var(--case-shadow);

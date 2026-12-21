@@ -256,7 +256,7 @@ tile-comic.webp         The chosen Comic Multiverse tile, full size
 stress-test-home.webp   Final Home with Stranger Things, Grey's Anatomy, X-Men '97 and Prison Break
 
 VIDEO
-peek-flow.mp4           352x766, 9.4 s, muted loop. Edited from a Snipping Tool recording: Not watched -> See spoiler sheet -> Revealed -> Watched (with Undo toast)
+peek-flow.mp4           354x770, 11 s, muted loop. One continuous Snipping Tool take (waits sped up 2x/4x): Not watched -> See spoiler sheet -> Revealed -> Watched (with Undo toast)
 peek-flow-poster.webp   First frame; shown before playback and for reduced motion
 
 Before/after pairs are the same size, so the slider lines up.
