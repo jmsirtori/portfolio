@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import source from '../../content/watch-party-case-study.md?raw'
 import CaseWindow from './CaseWindow'
 import { parseCaseFile } from './markdown'
-import { BeforeAfter, Callout, FinePrint, Gallery, SpoilerBlur, StatRow } from './blocks'
+import { BeforeAfter, Callout, FinePrint, Gallery, SpoilerBlur, StatRow, Video } from './blocks'
 import { useImagePlaceholders } from './useImagePlaceholders'
 import './watch-party.css'
 
@@ -13,6 +13,7 @@ function Segment({ s }) {
     case 'stats': return <StatRow items={s.items} />
     case 'beforeAfter': return <BeforeAfter {...s.props} />
     case 'gallery': return <Gallery {...s.props} />
+    case 'video': return <Video {...s.props} />
     case 'spoiler': return <SpoilerBlur html={s.html} />
     case 'callout': return <Callout html={s.html} />
     case 'fine': return <FinePrint lines={s.lines} />

@@ -164,7 +164,11 @@ So I made the group's progress the first thing you see. Members split into Watch
 
 **Why.** Peeking at one post and finishing the episode are different things, so the interface treats them differently.
 
-![The core interaction: Not watched, then the See spoiler sheet, then Watched](/images/watch-party/peek-flow.gif)
+<Video
+  src="/images/watch-party/peek-flow.mp4"
+  poster="/images/watch-party/peek-flow-poster.webp"
+  alt="The core interaction: Not watched, then the See spoiler sheet, then Watched"
+/>
 
 <SpoilerBlur>
 Try it: this is the same mechanic, on this page. You just chose to see a spoiler, and nothing else on the page changed.
@@ -251,8 +255,9 @@ tile-1.webp ... tile-5.webp   The same tiles one by one, for a carousel if the s
 tile-comic.webp         The chosen Comic Multiverse tile, full size
 stress-test-home.webp   Final Home with Stranger Things, Grey's Anatomy, X-Men '97 and Prison Break
 
-STILL MISSING (Juanma records it):
-peek-flow.gif (or .mp4)  Figma Present: Not watched -> tap spoiler -> See spoiler sheet -> Revealed -> check Watched. 6 to 8 seconds, loops, under 3 MB. An .mp4 with autoplay muted loop playsinline is lighter than a GIF.
+VIDEO
+peek-flow.mp4           352x766, 9.4 s, muted loop. Edited from a Snipping Tool recording: Not watched -> See spoiler sheet -> Revealed -> Watched (with Undo toast)
+peek-flow-poster.webp   First frame; shown before playback and for reduced motion
 
 Before/after pairs are the same size, so the slider lines up.
 -->

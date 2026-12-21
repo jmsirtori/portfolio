@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import './blocks.css'
 
 // Reusable case study blocks. Colours come from --case-* variables so each
@@ -78,6 +78,82 @@ export function Gallery({ strip, images = '', captions = '', alt }) {
           </figure>
         ))}
       </div>
+    </figure>
+  )
+}
+
+function PlayPauseIcon({ playing }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+      {playing
+        ? <path d="M3 2h4v12H3zM9 2h4v12H9z" />
+        : <path d="M4 2l10 6-10 6z" />}
+    </svg>
+  )
+}
+
+// Looping, muted demo clip. Plays only while on screen, never autoplays for
+// people who prefer reduced motion, and always has a pause button
+// (WCAG 2.2.2: moving content longer than 5 s must be pausable).
+export function Video({ src, poster, alt }) {
+  const ref = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [missing, setMissing] = useState(false)
+  const userPaused = useRef(
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  )
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused.current) v.play().catch(() => {})
+      else v.pause()
+    }, { threshold: 0.4 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [missing])
+
+  if (missing) return <ImageComing alt={alt} />
+
+  const toggle = () => {
+    const v = ref.current
+    if (v.paused) {
+      userPaused.current = false
+      v.play().catch(() => {})
+    } else {
+      userPaused.current = true
+      v.pause()
+    }
+  }
+
+  return (
+    <figure className="case-video">
+      <div className="case-video-stage">
+        <video
+          ref={ref}
+          src={src}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => setMissing(true)}
+        />
+        <button
+          type="button"
+          className="case-video-btn"
+          onClick={toggle}
+          aria-label={playing ? 'Pause video' : 'Play video'}
+          title={playing ? 'Pause' : 'Play'}
+        >
+          <PlayPauseIcon playing={playing} />
+        </button>
+      </div>
+      <figcaption>{alt}</figcaption>
     </figure>
   )
 }

@@ -18,10 +18,11 @@ export function mdToHtml(md, { inline = false } = {}) {
 //   <BeforeAfter before="" after="" alt="" />
 //   <Gallery strip="" images="a,b,c" captions="A|B|C" alt="" />
 //                                               (strip on desktop, swipeable images on mobile)
+//   <Video src="" poster="" alt="" />           (muted loop, pausable)
 //   <SpoilerBlur>markdown</SpoilerBlur>
 //   <Callout>inline markdown</Callout>
 //   <small>one line per paragraph</small>      (footer fine print)
-const BLOCK = /<(Stat|BeforeAfter|Gallery)\b([^>]*?)\/>|<(SpoilerBlur|Callout|small)>([\s\S]*?)<\/\3>/g
+const BLOCK = /<(Stat|BeforeAfter|Gallery|Video)\b([^>]*?)\/>|<(SpoilerBlur|Callout|small)>([\s\S]*?)<\/\3>/g
 const ATTR = /(\w+)="([^"]*)"/g
 
 // Splits a case file into frontmatter (meta) and an ordered list of segments.
@@ -50,6 +51,7 @@ export function parseCaseFile(raw) {
       const prev = segments.at(-1)
       if (selfClosing === 'BeforeAfter') segments.push({ type: 'beforeAfter', props })
       else if (selfClosing === 'Gallery') segments.push({ type: 'gallery', props })
+      else if (selfClosing === 'Video') segments.push({ type: 'video', props })
       else if (prev?.type === 'stats' && !between.trim()) prev.items.push(props)
       else segments.push({ type: 'stats', items: [props] })
     } else if (wrapper === 'small') {

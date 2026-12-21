@@ -28,3 +28,6 @@ content/case-study-plan.md
 
 # Raw research data: participant info, recording and consent links (not public)
 content/*.xlsx
+
+# Raw screen recordings (the edited clip lives in public/)
+content/*.mp4

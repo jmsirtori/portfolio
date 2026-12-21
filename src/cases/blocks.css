@@ -349,3 +349,56 @@
     display: flex;
   }
 }
+
+/* ── Video: muted loop with a pause button ── */
+.case-video {
+  margin-top: 1.5em;
+}
+
+.case-video-stage {
+  position: relative;
+  max-width: 352px; /* native width of the clip: no upscaling */
+  margin: 0 auto;
+  border: var(--case-border);
+  box-shadow: var(--case-shadow);
+  background: var(--case-surface);
+}
+
+.case-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-video-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--case-ink);
+  background: var(--case-surface);
+  color: var(--case-ink);
+  box-shadow: 2px 2px 0 var(--case-ink);
+  cursor: pointer;
+}
+
+.case-video-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.case-video-btn:focus-visible {
+  outline: 3px solid var(--case-accent);
+  outline-offset: 2px;
+}
+
+.case-video figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--case-muted);
+  text-align: center;
+}
