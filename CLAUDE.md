@@ -5,6 +5,7 @@ Portafolio de UX para aplicar a co-ops en 2027, con foco en entretenimiento.
 ## Objetivo y fechas
 - **Objetivo actual (desde 21 dic 2026):** empezar a aplicar a co-ops en **enero 2027** con un portafolio que tenga al menos **un case study visible y de buena calidad**. Calidad antes que cantidad.
 - **Nuevo case study (principal):** Watch Party (UofT INF1611, sep–dic 2026), contenido en `content/watch-party-case-study.md`. Imágenes en `public/images/watch-party/` (.webp). Video `peek-flow.mp4` listo. Quedan dos comentarios `VERIFY`.
+- **Visibilidad (21 dic 2026):** Watch Party es el único caso visible. Ignitia y Toronto Bike Repair están ocultos con `SHOW_DRAFT_CASES = false` en `src/App.jsx` (no se renderizan sus carpetas y `/#ignitia` no abre). Tagline del header y meta/OG ya hablan de Watch Party.
 - **Historial:** el target original era EA SPORTS FC Quality Designer Co-op (aplicación 14 nov 2026). Juan fue rechazado. El gap de game dev sigue: Global Game Jam (enero 2027).
 
 ## Stack

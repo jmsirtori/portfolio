@@ -189,7 +189,8 @@
 .folder-grid {
   padding: 24px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* auto-fill keeps empty tracks, so a single folder stays card-sized */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 24px;
 }
 
