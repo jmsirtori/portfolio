@@ -1,0 +1,111 @@
+/* Watch Party theme, from the project's own "Comic Multiverse" style tile.
+   Scoped to this case study; the shell (title bar) stays retro. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Chakra+Petch:wght@700&display=swap');
+
+.case-window.wp-theme {
+  background: #fff8e7;
+}
+
+.case-content.wp {
+  --case-ink: #14121f;
+  --case-surface: #ffffff;
+  --case-muted: #3b3550; /* 10.9:1 on cream */
+  --case-accent: #1f3fbf; /* 7.9:1 on cream */
+  --case-caution: #ffe600;
+  --case-shadow: 6px 6px 0 #14121f;
+  font-family: 'Archivo', var(--font-sans);
+  color: var(--case-ink);
+}
+
+.case-content.wp h1,
+.case-content.wp h2,
+.case-content.wp h3 {
+  font-family: 'Chakra Petch', var(--font-sans);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.case-content.wp h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-bottom: 0.4em;
+}
+
+.case-content.wp h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.case-content.wp h3 {
+  font-size: 1.1875rem;
+}
+
+.case-content.wp strong {
+  font-weight: 600;
+}
+
+.case-content.wp a {
+  color: var(--case-accent);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.case-content.wp a:hover {
+  background: var(--case-caution);
+  color: var(--case-ink);
+  text-decoration-thickness: 2px;
+}
+
+.case-content.wp a:focus-visible {
+  outline: 3px solid var(--case-accent);
+  outline-offset: 2px;
+}
+
+/* Each "---" in the file is the section divider */
+.case-content.wp hr {
+  border: 0;
+  border-top: 3px solid var(--case-ink);
+  margin: 2.5em 0 0;
+}
+
+.case-content.wp hr + h2 {
+  margin-top: 1.25em;
+}
+
+.case-content.wp .case-md img {
+  border: var(--case-border);
+  box-shadow: var(--case-shadow);
+  background: var(--case-surface);
+}
+
+.case-content.wp .case-table {
+  border: var(--case-border);
+  background: var(--case-surface);
+}
+
+.case-content.wp .case-table th {
+  background: var(--case-caution);
+  color: var(--case-ink);
+}
+
+.case-content.wp .case-table th,
+.case-content.wp .case-table td {
+  border-bottom-color: #d9d3c3;
+}
+
+.case-content.wp .case-stat-value {
+  font-family: 'Chakra Petch', var(--font-sans);
+}
+
+@media (max-width: 600px) {
+  .case-content.wp h1 {
+    font-size: 2rem;
+  }
+
+  .case-content.wp h2 {
+    font-size: 1.3125rem;
+  }
+}

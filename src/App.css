@@ -189,7 +189,8 @@
 .folder-grid {
   padding: 24px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* auto-fill keeps empty tracks, so a single folder stays card-sized */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 24px;
 }
 
@@ -249,12 +250,19 @@
 .folder-preview {
   border: 1px solid var(--gray-mid);
   background: #f0f0f0;
-  height: 72px;
+  height: 120px;
   margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.folder-preview-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .folder-preview-placeholder {
@@ -314,6 +322,7 @@
   z-index: 100;
   padding: 32px 16px;
   overflow-y: auto;
+  overscroll-behavior: contain; /* scrolling past the end doesn't move the page behind */
 }
 
 .case-window {
