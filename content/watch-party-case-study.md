@@ -45,9 +45,9 @@ NOTES FOR THE BUILD SESSION (not part of the page copy)
 
 **Talk about every episode with your friends, without getting spoiled.**
 
-Friends rarely watch a show at the same pace. One message in the group chat can ruin an episode, so people either stop talking or stop reading. Watch Party gives each episode its own discussion and hides spoilers from anyone who hasn't watched yet.
+Friends rarely watch a show at the same pace. One message in the group chat can ruin an episode, so people either stop talking or stop reading. Watch Party gives each episode its own discussion and hides spoilers from anyone who hasn’t watched yet.
 
-![Three final screens: Home, Group Page and Episode Discussion](/images/watch-party/hero-3-screens.webp)
+![Three final screens: Home, Group Page and Episode Discussion](/images/watch-party/hero-3-screens.webp "1820x1226 priority")
 
 | Role | Team | Timeline | Tools |
 |---|---|---|---|
@@ -63,7 +63,7 @@ We started with 8 interviews with people who watch shows with friends. What we h
 
 - **TV is what friends talk about.** 6 of 8 said sharing shows, or comparing opinions about them, is the substance of how they stay in touch.
 - **It happens in group chats.** 5 of 8 keep up with friends by sharing content in group chats or on social media, mostly in private, with people they know.
-- **Watching together is optional.** Some watch with friends, others watch alone and talk later. One said episode references are "built into our conversations," even though they never watch together.
+- **Watching together is optional.** Some watch with friends, others watch alone and talk later. One said episode references are “built into our conversations,” even though they never watch together.
 
 Watching at different times and talking in the same group chat is exactly where spoilers happen.
 
@@ -94,8 +94,8 @@ Participants P1 to P8 are interviewees; P9 to P16 are usability test participant
 
 | Finding from testing | Participants | Fixed in |
 |---|---|---|
-| Couldn't see whether the group had watched the episode | P12 | The insight |
-| Didn't see why a post needed hiding | P12 | The insight |
+| Couldn’t see whether the group had watched the episode | P12 | The insight |
+| Didn’t see why a post needed hiding | P12 | The insight |
 | Group chat took too much space and felt risky | P13, P14 | Decision 1 |
 | URL field was unclear | P9, P10 | Decision 2 |
 | Private toggle was unclear | P10, P12 | Decision 2 |
@@ -112,15 +112,16 @@ Decision 3 came from a class critique, not from testing.
 
 ## The insight that changed the design
 
-In one of the sessions I moderated, P12 asked to see whether the group had watched the episode, not just their own progress, "so that way I know if I post something that I can put a spoiler or not." The same participant didn't see why a post inside the episode 4 discussion would need hiding at all. In the prototype, every member had the same tag, and the only difference was a lighter grey.
+In one of the sessions I moderated, P12 asked to see whether the group had watched the episode, not just their own progress, “so that way I know if I post something that I can put a spoiler or not.” The same participant didn’t see why a post inside the episode 4 discussion would need hiding at all. In the prototype, every member had the same tag, and the only difference was a lighter grey.
 
 Both comments had the same root: the app hid spoilers, but it never said **from whom**.
 
-So I made the group's progress the first thing you see. Members split into Watched and Not Watched, with avatars and names. And when you post, a "Contains spoilers" checkbox (on by default) tells you exactly who won't see it: "Hidden from Jon, S1D."
+So I made the group’s progress the first thing you see. Members split into Watched and Not Watched, with avatars and names. And when you post, a “Contains spoilers” checkbox (on by default) tells you exactly who won’t see it: “Hidden from Jon, S1D.”
 
 <BeforeAfter
   before="/images/watch-party/progress-before.webp"
   after="/images/watch-party/progress-after.webp"
+  size="804x1748"
   alt="Episode discussion before and after: identical member tags replaced by Watched and Not Watched groups"
 />
 
@@ -130,21 +131,22 @@ So I made the group's progress the first thing you see. Members split into Watch
 
 ### 1. The shows come first, the chat moves down
 
-**What testing showed.** P13 and P14 wanted less emphasis on the group chat. It sat at the top of the Group Page and took half the screen. P13 also worried she'd see spoilers there.
+**What testing showed.** P13 and P14 wanted less emphasis on the group chat. It sat at the top of the Group Page and took half the screen. P13 also worried she’d see spoilers there.
 
-**What I changed.** What We're Watching moved to the top. The chat became a compact preview of the last three messages, with an "Open chat" link.
+**What I changed.** What We’re Watching moved to the top. The chat became a compact preview of the last three messages, with an “Open chat” link.
 
 **Why.** People open a group to catch up on a show. Less chat on screen also means fewer chances to run into a spoiler. The team had recommended this after testing; I kept the recommendation and designed the compact preview.
 
 <BeforeAfter
   before="/images/watch-party/chat-before.webp"
   after="/images/watch-party/chat-after.webp"
-  alt="Group Page before and after: the chat moved below What We're Watching"
+  size="804x1748"
+  alt="Group Page before and after: the chat moved below What We’re Watching"
 />
 
 ### 2. A post form with fewer choices
 
-**What testing showed.** P9 and P10 didn't know what the URL field was for. P10 and P12 couldn't tell what the Private toggle did. P11 clicked both Draft and Post.
+**What testing showed.** P9 and P10 didn’t know what the URL field was for. P10 and P12 couldn’t tell what the Private toggle did. P11 clicked both Draft and Post.
 
 **What I changed.** I removed the URL field and the Private toggle. Links can still go in the text. Post became the main button, with Save draft as an outlined button below it.
 
@@ -153,6 +155,7 @@ So I made the group's progress the first thing you see. Members split into Watch
 <BeforeAfter
   before="/images/watch-party/form-before.webp"
   after="/images/watch-party/form-after.webp"
+  size="804x1748"
   alt="Post form before and after: URL and Private removed, Contains spoilers added"
 />
 
@@ -160,13 +163,14 @@ So I made the group's progress the first thing you see. Members split into Watch
 
 **What feedback showed.** In a class critique, someone pointed out that tapping a blurred post revealed it right away. Curiosity could spoil you by accident.
 
-**What I changed.** Tapping a spoiler now opens a short sheet: "See spoiler?" Revealing one post keeps you in Not Watched, and every other spoiler stays hidden. Marking the episode as watched is a separate action, and it has an Undo.
+**What I changed.** Tapping a spoiler now opens a short sheet: “See spoiler?” Revealing one post keeps you in Not Watched, and every other spoiler stays hidden. Marking the episode as watched is a separate action, and it has an Undo.
 
 **Why.** Peeking at one post and finishing the episode are different things, so the interface treats them differently.
 
 <Video
   src="/images/watch-party/peek-flow.mp4"
   poster="/images/watch-party/peek-flow-poster.webp"
+  size="354x770"
   alt="The core interaction: Not watched, then the See spoiler sheet, then Watched"
 />
 
@@ -182,6 +186,8 @@ I explored five style tiles, each applied to the same two real screens, and scor
 
 <Gallery
   strip="/images/watch-party/tiles-5.webp"
+  stripSize="3740x675"
+  itemSize="700x595"
   images="/images/watch-party/tile-1.webp, /images/watch-party/tile-2.webp, /images/watch-party/tile-3.webp, /images/watch-party/tile-4.webp, /images/watch-party/tile-5.webp"
   captions="Couch Club|Fan Mode|Safe Space|Comic Multiverse|Neon City"
   alt="Five style tiles: Couch Club, Fan Mode, Safe Space, Comic Multiverse, Neon City"
@@ -189,7 +195,7 @@ I explored five style tiles, each applied to the same two real screens, and scor
 
 Comic Multiverse won with 23 out of 25. I took its headings font, Chakra Petch, from Neon City.
 
-The style isn't just decoration. Every part of it has a job:
+The style isn’t just decoration. Every part of it has a job:
 
 - **A hard shadow means you can press it.** A locked episode has no shadow.
 - **Yellow means caution**, and it only appears on hidden spoilers.
@@ -199,15 +205,15 @@ The style isn't just decoration. Every part of it has a job:
 1 spoiler hidden
 </Callout>
 
-![The Comic Multiverse style tile](/images/watch-party/tile-comic.webp)
+![The Comic Multiverse style tile](/images/watch-party/tile-comic.webp "1440x1224")
 
 ---
 
 ## Testing the style against real content
 
-After a review with my professor, I filled every placeholder with real posters and tested the style with very different moods: dark dramas like Severance and The Pitt next to a bright cartoon like X-Men '97. The ink outline and hard shadow frame both the same way.
+After a review with my professor, I filled every placeholder with real posters and tested the style with very different moods: dark dramas like Severance and The Pitt next to a bright cartoon like X-Men ’97. The ink outline and hard shadow frame both the same way.
 
-![Home screen with Stranger Things, Grey's Anatomy, X-Men '97 and Prison Break](/images/watch-party/stress-test-home.webp)
+![Home screen with Stranger Things, Grey’s Anatomy, X-Men ’97 and Prison Break](/images/watch-party/stress-test-home.webp "804x1748")
 
 I also raised every small text to a 12px minimum and set posts at 15px with 1.5 line spacing.
 
@@ -227,9 +233,9 @@ No state relies on colour alone. Spoilers use an icon, a label and blur. Locked 
 
 ## What I learned
 
-- **Read data in context.** Our research said "people share links", and that was true. But they shared them to recommend a show, not inside an episode discussion. The URL field was answering the wrong question.
+- **Read data in context.** Our research said “people share links,” and that was true. But they shared them to recommend a show, not inside an episode discussion. The URL field was answering the wrong question.
 - **Give the style a job.** An expressive style is easier to defend when every visual choice means something.
-- **I'd test the redesign with users.** My final checks were a heuristic review and an accessibility audit. Next time I'd put the new version in front of Sam and Kai again, and I'd design the hard edge cases earlier, like spoilers inside the group chat.
+- **I’d test the redesign with users.** My final checks were a heuristic review and an accessibility audit. Next time I’d put the new version in front of Sam and Kai again, and I’d design the hard edge cases earlier, like spoilers inside the group chat.
 
 ---
 

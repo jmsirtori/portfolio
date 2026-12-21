@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { parseSize } from './markdown'
 import './blocks.css'
 
 // Reusable case study blocks. Colours come from --case-* variables so each
@@ -33,18 +34,19 @@ export function StatRow({ items }) {
 
 // Draggable comparison. Uses a native range input, so it works with mouse,
 // touch and arrow keys. Under 600px the two images stack instead.
-export function BeforeAfter({ before, after, alt }) {
+export function BeforeAfter({ before, after, alt, size }) {
   const [pos, setPos] = useState(50)
   const [missing, setMissing] = useState(false)
   if (missing) return <ImageComing alt={alt} />
+  const dims = parseSize(size)
 
   return (
     <figure className="case-ba" style={{ '--pos': `${pos}%` }}>
       <div className="case-ba-stage">
         <span className="case-ba-label case-ba-label-before" aria-hidden="true">Before</span>
-        <img className="case-ba-before" src={before} alt="Before" onError={() => setMissing(true)} />
+        <img className="case-ba-before" src={before} alt="Before" {...dims} loading="lazy" decoding="async" onError={() => setMissing(true)} />
         <span className="case-ba-label case-ba-label-after" aria-hidden="true">After</span>
-        <img className="case-ba-after" src={after} alt="After" onError={() => setMissing(true)} />
+        <img className="case-ba-after" src={after} alt="After" {...dims} loading="lazy" decoding="async" onError={() => setMissing(true)} />
         <div className="case-ba-handle" aria-hidden="true" />
         <input
           type="range"
@@ -64,16 +66,16 @@ export function BeforeAfter({ before, after, alt }) {
 
 // A wide strip on desktop (to compare everything at a glance); on small
 // screens the same set as single images in a swipeable, keyboard-scrollable row.
-export function Gallery({ strip, images = '', captions = '', alt }) {
+export function Gallery({ strip, images = '', captions = '', alt, stripSize, itemSize }) {
   const srcs = images.split(',').map((s) => s.trim()).filter(Boolean)
   const names = captions.split('|').map((s) => s.trim())
   return (
     <figure className={`case-gallery${strip ? ' has-strip' : ''}`}>
-      {strip && <img className="case-gallery-strip" src={strip} alt={alt} loading="lazy" />}
+      {strip && <img className="case-gallery-strip" src={strip} alt={alt} {...parseSize(stripSize)} loading="lazy" decoding="async" />}
       <div className="case-gallery-row" role="region" aria-label={alt} tabIndex={0}>
         {srcs.map((src, i) => (
           <figure key={src} className="case-gallery-item">
-            <img src={src} alt={names[i] || ''} loading="lazy" />
+            <img src={src} alt={names[i] || ''} {...parseSize(itemSize)} loading="lazy" decoding="async" />
             {names[i] && <figcaption aria-hidden="true">{names[i]}</figcaption>}
           </figure>
         ))}
@@ -95,7 +97,7 @@ function PlayPauseIcon({ playing }) {
 // Looping, muted demo clip. Plays only while on screen, never autoplays for
 // people who prefer reduced motion, and always has a pause button
 // (WCAG 2.2.2: moving content longer than 5 s must be pausable).
-export function Video({ src, poster, alt }) {
+export function Video({ src, poster, alt, size }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [missing, setMissing] = useState(false)
@@ -134,6 +136,7 @@ export function Video({ src, poster, alt }) {
           ref={ref}
           src={src}
           poster={poster}
+          {...parseSize(size)}
           muted
           loop
           playsInline

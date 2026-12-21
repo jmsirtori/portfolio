@@ -321,6 +321,7 @@
   z-index: 100;
   padding: 32px 16px;
   overflow-y: auto;
+  overscroll-behavior: contain; /* scrolling past the end doesn't move the page behind */
 }
 
 .case-window {

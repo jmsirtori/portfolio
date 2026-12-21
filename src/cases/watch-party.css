@@ -22,6 +22,7 @@
 .case-content.wp h3 {
   font-family: 'Chakra Petch', var(--font-sans);
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .case-content.wp h1 {
@@ -48,6 +49,14 @@
 .case-content.wp a {
   color: var(--case-accent);
   font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.case-content.wp a:hover {
+  background: var(--case-caution);
+  color: var(--case-ink);
+  text-decoration-thickness: 2px;
 }
 
 .case-content.wp a:focus-visible {

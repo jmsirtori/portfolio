@@ -42,6 +42,9 @@ export default function FolderCard({
               className="folder-preview-img"
               src={previewImage}
               alt=""
+              width={600}
+              height={600}
+              decoding="async"
               style={previewPosition ? { objectPosition: previewPosition } : undefined}
             />
           ) : (

@@ -61,6 +61,7 @@
 
 .case-stat-value {
   font-size: 2rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.1;
 }
@@ -157,6 +158,7 @@
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+  touch-action: pan-y; /* horizontal drag moves the slider, vertical still scrolls */
 }
 
 .case-ba:has(.case-ba-range:focus-visible) .case-ba-handle::after {
@@ -213,12 +215,18 @@
   padding: 16px 18px;
   filter: blur(6px);
   user-select: none;
-  transition: filter 0.25s ease;
 }
 
+/* Reveal: the blur drops at once and the text fades in (opacity only) */
 .case-spoiler.is-shown .case-spoiler-content {
   filter: none;
   user-select: auto;
+  animation: case-spoiler-in 0.25s ease;
+}
+
+@keyframes case-spoiler-in {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
 }
 
 .case-spoiler-btn {
@@ -242,6 +250,12 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.case-spoiler-btn:hover,
+.case-video-btn:hover {
+  background: var(--case-caution);
 }
 
 .case-spoiler-btn:active {
@@ -265,8 +279,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-spoiler-content {
-    transition: none;
+  .case-spoiler.is-shown .case-spoiler-content {
+    animation: none;
   }
 }
 
@@ -383,6 +397,7 @@
   color: var(--case-ink);
   box-shadow: 2px 2px 0 var(--case-ink);
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .case-video-btn:active {

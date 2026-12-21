@@ -11,14 +11,35 @@ export function mdToHtml(md, { inline = false } = {}) {
     .replace(/<p>\[FILL:([\s\S]*?)\]<\/p>/g, '<p class="case-placeholder">To come:$1</p>')
     // External links open in a new tab.
     .replace(/<a href="http/g, '<a target="_blank" rel="noopener noreferrer" href="http')
+    .replace(/<img ([^>]*?)\s*\/?>/g, (_, attrs) => `<img ${imgAttrs(attrs)}>`)
+}
+
+// Image sizes go in the markdown title: ![alt](src "804x1748"). They become
+// width/height (no layout shift while loading). Images load lazily unless the
+// title also says "priority" (the hero).
+function imgAttrs(attrs) {
+  let extra = ' loading="lazy" decoding="async"'
+  const out = attrs.replace(/\s*title="([^"]*)"/, (_, title) => {
+    const size = title.match(/(\d+)x(\d+)/)
+    const sizeAttrs = size ? ` width="${size[1]}" height="${size[2]}"` : ''
+    if (/\bpriority\b/.test(title)) extra = ' fetchpriority="high"'
+    return sizeAttrs
+  })
+  return out + extra
+}
+
+// "804x1748" -> { width: 804, height: 1748 } for components
+export function parseSize(size) {
+  const m = size?.match(/^(\d+)x(\d+)$/)
+  return m ? { width: Number(m[1]), height: Number(m[2]) } : {}
 }
 
 // Components a case file can use between markdown blocks:
 //   <Stat value="" label="" />                 (consecutive Stats form one row)
-//   <BeforeAfter before="" after="" alt="" />
-//   <Gallery strip="" images="a,b,c" captions="A|B|C" alt="" />
+//   <BeforeAfter before="" after="" alt="" size="WxH" />
+//   <Gallery strip="" images="a,b,c" captions="A|B|C" alt="" stripSize="WxH" itemSize="WxH" />
 //                                               (strip on desktop, swipeable images on mobile)
-//   <Video src="" poster="" alt="" />           (muted loop, pausable)
+//   <Video src="" poster="" alt="" size="WxH" />  (muted loop, pausable)
 //   <SpoilerBlur>markdown</SpoilerBlur>
 //   <Callout>inline markdown</Callout>
 //   <small>one line per paragraph</small>      (footer fine print)
