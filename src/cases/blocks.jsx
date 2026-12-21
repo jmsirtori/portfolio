@@ -1,0 +1,123 @@
+import { useId, useState } from 'react'
+import './blocks.css'
+
+// Reusable case study blocks. Colours come from --case-* variables so each
+// case can theme them (see watch-party.css); defaults match the site.
+
+function EyeSlashIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+      <path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" />
+      <circle cx="8" cy="8" r="2" />
+      <path d="M2 14 14 2" />
+    </svg>
+  )
+}
+
+function ImageComing({ alt }) {
+  return <span className="case-img-missing">Image coming: {alt}</span>
+}
+
+export function StatRow({ items }) {
+  return (
+    <ul className="case-stats">
+      {items.map((s) => (
+        <li key={s.label}>
+          <span className="case-stat-value">{s.value}</span>{' '}
+          <span className="case-stat-label">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Draggable comparison. Uses a native range input, so it works with mouse,
+// touch and arrow keys. Under 600px the two images stack instead.
+export function BeforeAfter({ before, after, alt }) {
+  const [pos, setPos] = useState(50)
+  const [missing, setMissing] = useState(false)
+  if (missing) return <ImageComing alt={alt} />
+
+  return (
+    <figure className="case-ba" style={{ '--pos': `${pos}%` }}>
+      <div className="case-ba-stage">
+        <span className="case-ba-label case-ba-label-before" aria-hidden="true">Before</span>
+        <img className="case-ba-before" src={before} alt="Before" onError={() => setMissing(true)} />
+        <span className="case-ba-label case-ba-label-after" aria-hidden="true">After</span>
+        <img className="case-ba-after" src={after} alt="After" onError={() => setMissing(true)} />
+        <div className="case-ba-handle" aria-hidden="true" />
+        <input
+          type="range"
+          className="case-ba-range"
+          min="0"
+          max="100"
+          value={pos}
+          onChange={(e) => setPos(Number(e.target.value))}
+          aria-label="Compare before and after"
+          aria-valuetext={`${100 - pos}% of the after image showing`}
+        />
+      </div>
+      <figcaption>{alt}</figcaption>
+    </figure>
+  )
+}
+
+// A wide strip on desktop (to compare everything at a glance); on small
+// screens the same set as single images in a swipeable, keyboard-scrollable row.
+export function Gallery({ strip, images = '', captions = '', alt }) {
+  const srcs = images.split(',').map((s) => s.trim()).filter(Boolean)
+  const names = captions.split('|').map((s) => s.trim())
+  return (
+    <figure className={`case-gallery${strip ? ' has-strip' : ''}`}>
+      {strip && <img className="case-gallery-strip" src={strip} alt={alt} loading="lazy" />}
+      <div className="case-gallery-row" role="region" aria-label={alt} tabIndex={0}>
+        {srcs.map((src, i) => (
+          <figure key={src} className="case-gallery-item">
+            <img src={src} alt={names[i] || ''} loading="lazy" />
+            {names[i] && <figcaption aria-hidden="true">{names[i]}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </figure>
+  )
+}
+
+// Blurred until revealed. While hidden, the text is also hidden from screen
+// readers and keyboard (inert), so nobody gets spoiled by accident.
+export function SpoilerBlur({ html }) {
+  const [shown, setShown] = useState(false)
+  const id = useId()
+  return (
+    <div className={`case-spoiler${shown ? ' is-shown' : ''}`}>
+      <div
+        id={id}
+        className="case-spoiler-content"
+        aria-hidden={!shown}
+        inert={!shown}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <button
+        type="button"
+        className="case-spoiler-btn"
+        aria-expanded={shown}
+        aria-controls={id}
+        onClick={() => setShown((s) => !s)}
+      >
+        <EyeSlashIcon />
+        {shown ? 'Hide spoiler' : 'Tap to see spoiler'}
+      </button>
+    </div>
+  )
+}
+
+export function Callout({ html }) {
+  return <p className="case-callout" dangerouslySetInnerHTML={{ __html: html }} />
+}
+
+export function FinePrint({ lines }) {
+  return (
+    <footer className="case-fineprint">
+      {lines.map((line) => <p key={line}>{line}</p>)}
+    </footer>
+  )
+}

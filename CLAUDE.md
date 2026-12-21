@@ -3,10 +3,9 @@
 Portafolio de UX para aplicar a co-ops en 2027, con foco en entretenimiento.
 
 ## Objetivo y fechas
-- **Target principal:** EA SPORTS FC Quality Designer Co-op (mayo 2027).
-- **Deadline de aplicación:** viernes 14 nov 2026.
-- **Case study completo de Ignitia:** antes del 5 dic 2026 (antes del screening).
-- El rol de EA es híbrido QA + process design, no UX puro. Juan no tiene experiencia en game dev; plan para cerrar ese gap: Global Game Jam (enero 2027).
+- **Objetivo actual (desde 21 dic 2026):** empezar a aplicar a co-ops en **enero 2027** con un portafolio que tenga al menos **un case study visible y de buena calidad**. Calidad antes que cantidad.
+- **Nuevo case study (principal):** Watch Party (UofT INF1611, sep–dic 2026), contenido en `content/watch-party-case-study.md`. Imágenes en `public/images/watch-party/` (.webp). Falta `peek-flow.gif` (o .mp4) y dos comentarios `VERIFY`.
+- **Historial:** el target original era EA SPORTS FC Quality Designer Co-op (aplicación 14 nov 2026). Juan fue rechazado. El gap de game dev sigue: Global Game Jam (enero 2027).
 
 ## Stack
 - React + Vite (oxlint para lint).
@@ -24,7 +23,12 @@ Comandos: `npm run dev` · `npm run build` · `npm run lint` · `npm run preview
 - `src/components/TitleBar.jsx` — title bar estilo Win95 (controles a la derecha; solo ✕ es funcional, ≥24px).
 - `src/components/Icons.jsx` — íconos pixel-art SVG (folder, lock, hourglass). No usar emojis como íconos.
 - `public/og-image.png` — imagen de link preview 1200×630.
+- `src/cases/CaseWindow.jsx` — ventana modal compartida por todos los casos (focus trap, Escape, scroll lock).
+- `src/cases/markdown.js` — `mdToHtml()` y `parseCaseFile()`: frontmatter + markdown + componentes (`<Stat>`, `<BeforeAfter>`, `<SpoilerBlur>`, `<Callout>`, `<small>`). Los comentarios HTML son notas internas y nunca se publican.
+- `src/cases/blocks.jsx` + `blocks.css` — componentes reutilizables (Stat, BeforeAfter, Gallery, SpoilerBlur, Callout, FinePrint), con tema vía variables `--case-*`.
+- `src/cases/WatchParty.jsx` + `watch-party.css` — caso Watch Party con tema "Comic Multiverse" (solo dentro del caso). Deep link: `/#watch-party`. Imágenes en `public/images/watch-party/`; si falta una, se muestra "Image coming".
 - `src/cases/Ignitia.jsx` — case study de Ignitia. Deep link: `/#ignitia` (Back del navegador lo cierra).
+- `content/*.xlsx` — datos crudos de investigación, en `.gitignore` (tienen datos de participantes). Nunca subirlos.
 
 ## Concepto visual
 Explorador de archivos retro 90s/2000s, **solo en el shell**. El contenido de cada case study va limpio y legible.

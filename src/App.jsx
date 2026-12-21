@@ -5,10 +5,11 @@ import FolderCard from './components/FolderCard'
 import TitleBar from './components/TitleBar'
 
 const IgnitiaCase = lazy(() => import('./cases/Ignitia'))
+const WatchPartyCase = lazy(() => import('./cases/WatchParty'))
 
 // Case studies are deep-linkable via the URL hash (e.g. /#ignitia),
 // so they can be shared directly and the browser Back button closes them.
-const CASES = ['ignitia']
+const CASES = ['watch-party', 'ignitia']
 const caseFromHash = () => {
   const id = window.location.hash.slice(1)
   return CASES.includes(id) ? id : null
@@ -70,6 +71,17 @@ export default function App() {
         <div className="folder-grid" role="list" aria-label="Case studies">
           <div role="listitem">
             <FolderCard
+              title="watch_party"
+              hook="Talk about every episode with your friends, without getting spoiled"
+              properties="2026  ·  Interaction Design  ·  Research + Redesign"
+              previewText="Spoiler-safe TV discussion · Figma prototype"
+              previewImage="/images/watch-party/folder-thumb.webp"
+              previewPosition="center 58%"
+              onClick={() => openCaseStudy('watch-party')}
+            />
+          </div>
+          <div role="listitem">
+            <FolderCard
               title="ignitia_seo_auditor"
               hook="An AI audit tool, and the QA process that keeps it honest"
               properties="2026  ·  Tool Design  ·  End-to-end"
@@ -93,6 +105,11 @@ export default function App() {
       </main>
 
       {/* Case study overlay */}
+      {openCase === 'watch-party' && (
+        <Suspense fallback={null}>
+          <WatchPartyCase onClose={closeCaseStudy} />
+        </Suspense>
+      )}
       {openCase === 'ignitia' && (
         <Suspense fallback={null}>
           <IgnitiaCase onClose={closeCaseStudy} />

@@ -12,6 +12,8 @@ export default function FolderCard({
   status,
   statusLabel,
   previewText,
+  previewImage,
+  previewPosition,
   onClick,
 }) {
   const isLocked = status === 'locked'
@@ -35,16 +37,27 @@ export default function FolderCard({
       </div>
       <div className="folder-body">
         <div className="folder-preview" aria-hidden="true">
-          <p className="folder-preview-placeholder">
-            {isLocked ? '— coming soon —' : (previewText || '[ screen preview ]')}
-          </p>
+          {previewImage && !isLocked ? (
+            <img
+              className="folder-preview-img"
+              src={previewImage}
+              alt=""
+              style={previewPosition ? { objectPosition: previewPosition } : undefined}
+            />
+          ) : (
+            <p className="folder-preview-placeholder">
+              {isLocked ? '— coming soon —' : (previewText || '[ screen preview ]')}
+            </p>
+          )}
         </div>
         <p className="folder-hook">{hook}</p>
         <p className="folder-properties">{properties}</p>
-        <span className={`folder-status ${status}`}>
-          {StatusIcon && <StatusIcon width={14} height={14} />}
-          {statusLabel}
-        </span>
+        {statusLabel && (
+          <span className={`folder-status ${status}`}>
+            {StatusIcon && <StatusIcon width={14} height={14} />}
+            {statusLabel}
+          </span>
+        )}
       </div>
     </button>
   )
